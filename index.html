@@ -2,732 +2,393 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASvisuals — Мир станет светлее</title>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg:#050914;
-            --panel:#0b1425;
-            --blue:#087bff;
-            --cyan:#36c8ff;
-            --white:#f5f8ff;
-            --muted:#879bb9;
-            --line:#1b3150;
-        }
-        *{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{
-            background:var(--bg);
-            color:var(--white);
-            font-family:Manrope,Arial,sans-serif;
-            overflow-x:hidden;
-        }
-        body:before{
-            content:"";
-            position:fixed;
-            inset:0;
-            pointer-events:none;
-            z-index:-1;
-            background:
-                    radial-gradient(ellipse at 15% 5%,#087bff24,transparent 35%),
-                    radial-gradient(ellipse at 90% 40%,#0055bb18,transparent 35%);
-        }
-        button{font:inherit;cursor:pointer}
-
-        /* INTRO SCREEN */
-
-        #intro{
-            position:fixed;
-            inset:0;
-            z-index:9999;
-            background:#050914;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            overflow:hidden;
-            animation:introExit .9s ease 3.3s forwards;
-        }
-        #intro:before{
-            content:"";
-            position:absolute;
-            width:600px;
-            height:600px;
-            background:radial-gradient(circle,#087bff40,transparent 70%);
-            animation:glowPulse 2s infinite alternate;
-        }
-        .intro-content{
-            position:relative;
-            text-align:center;
-            padding:20px;
-            animation:introAppear 1.2s ease forwards;
-        }
-        .intro-logo{
-            width:140px;
-            height:140px;
-            object-fit:contain;
-            filter:drop-shadow(0 0 35px #087bff90);
-            animation:logoFloat 3s ease-in-out infinite;
-        }
-        .intro-content h1{
-            font-size:clamp(25px,5vw,55px);
-            font-weight:900;
-            letter-spacing:-2px;
-            margin-top:25px;
-            background:linear-gradient(90deg,#fff,#42baff,#087bff);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-        }
-        .intro-line{
-            height:2px;
-            width:0;
-            margin:30px auto 0;
-            background:linear-gradient(90deg,transparent,#168cff,#48d4ff,transparent);
-            animation:lineGrow 1.5s ease .5s forwards;
-        }
-        @keyframes introAppear{
-            from{opacity:0;transform:translateY(25px) scale(.95)}
-            to{opacity:1;transform:translateY(0) scale(1)}
-        }
-        @keyframes introExit{
-            to{opacity:0;visibility:hidden;pointer-events:none}
-        }
-        @keyframes glowPulse{
-            from{transform:scale(.8);opacity:.5}
-            to{transform:scale(1.2);opacity:1}
-        }
-        @keyframes logoFloat{
-            0%,100%{transform:translateY(0)}
-            50%{transform:translateY(-10px)}
-        }
-        @keyframes lineGrow{to{width:220px}}
-
-        /* HEADER */
-
-        header{
-            position:sticky;
-            top:0;
-            z-index:100;
-            height:82px;
-            padding:0 7%;
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            background:#050914df;
-            backdrop-filter:blur(22px);
-            border-bottom:1px solid #ffffff0b;
-        }
-        .brand{
-            display:flex;
-            align-items:center;
-            gap:12px;
-            font-weight:900;
-            font-size:21px;
-        }
-        .brand img{width:49px;height:49px;object-fit:contain}
-        .brand span{letter-spacing:-.7px}
-        nav{display:flex;gap:25px}
-        nav button{
-            border:0;
-            background:none;
-            color:#9aabc4;
-            font-size:13px;
-            font-weight:700;
-            transition:.2s;
-        }
-        nav button:hover{color:var(--cyan)}
-        .btn{
-            display:inline-flex;
-            align-items:center;
-            justify-content:center;
-            gap:9px;
-            padding:14px 23px;
-            border-radius:11px;
-            border:1px solid transparent;
-            font-weight:800;
-            text-decoration:none;
-            transition:.25s;
-        }
-        .primary{
-            color:white;
-            background:linear-gradient(110deg,#087bff,#20baff);
-            box-shadow:0 0 30px #087bff35;
-        }
-        .primary:hover{
-            transform:translateY(-3px);
-            box-shadow:0 0 40px #087bff75;
-        }
-        .secondary{
-            color:white;
-            background:#ffffff08;
-            border-color:#ffffff20;
-        }
-        .secondary:hover{
-            background:#ffffff14;
-            border-color:#36c8ff80;
-        }
-
-        /* MAIN */
-
-        main{max-width:1250px;margin:auto;padding:0 28px}
-        .page{display:none;min-height:70vh;padding:75px 0}
-        .page.active{display:block}
-
-        .hero{
-            min-height:670px;
-            display:grid;
-            grid-template-columns:1.1fr .9fr;
-            align-items:center;
-            gap:40px;
-            padding:80px 0;
-        }
-        .eyebrow{
-            display:inline-flex;
-            align-items:center;
-            gap:9px;
-            padding:8px 13px;
-            border-radius:30px;
-            color:#8bdcff;
-            background:#087bff18;
-            border:1px solid #168cff40;
-            font-size:11px;
-            font-weight:800;
-            letter-spacing:1px;
-        }
-        .dot{
-            width:7px;height:7px;
-            border-radius:50%;
-            background:#30d9ff;
-            box-shadow:0 0 12px #30d9ff;
-        }
-        h1{
-            font-size:clamp(46px,6.5vw,82px);
-            line-height:1.03;
-            letter-spacing:-5px;
-            margin:25px 0;
-        }
-        .gradient{
-            background:linear-gradient(100deg,#fff 10%,#65caff 55%,#087bff);
-            -webkit-background-clip:text;
-            background-clip:text;
-            color:transparent;
-        }
-        .hero p{
-            max-width:510px;
-            color:var(--muted);
-            line-height:1.9;
-            font-size:15px;
-        }
-        .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-        .hero-note{margin-top:24px;color:#6f83a2;font-size:11px}
-
-        .preview{
-            position:relative;
-            min-height:420px;
-            border-radius:28px;
-            border:1px solid #258bff40;
-            background:
-                    radial-gradient(ellipse at 50% 45%,#087bff35,transparent 60%),
-                    linear-gradient(145deg,#10213a,#080e1b 70%);
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            overflow:hidden;
-            box-shadow:0 25px 100px #006dff20,inset 0 0 50px #168cff0b;
-        }
-        .preview:before{
-            content:"";
-            position:absolute;
-            width:310px;height:310px;
-            border:1px solid #36c8ff35;
-            border-radius:50%;
-            box-shadow:0 0 70px #087bff25,inset 0 0 70px #087bff18;
-            animation:orbit 18s linear infinite;
-        }
-        .preview:after{
-            content:"";
-            position:absolute;
-            width:390px;height:390px;
-            border:1px dashed #36c8ff25;
-            border-radius:50%;
-            animation:orbit 28s linear infinite reverse;
-        }
-        .preview img{
-            width:65%;
-            max-width:300px;
-            object-fit:contain;
-            z-index:2;
-            filter:drop-shadow(0 0 35px #087bff80);
-            animation:float 5s ease-in-out infinite;
-        }
-        .preview-label{
-            position:absolute;
-            bottom:24px;
-            left:25px;
-            right:25px;
-            display:flex;
-            justify-content:space-between;
-            z-index:3;
-            color:#8da6c8;
-            font-size:11px;
-            font-weight:800;
-            letter-spacing:1px;
-        }
-        @keyframes orbit{to{transform:rotate(360deg)}}
-        @keyframes float{50%{transform:translateY(-12px)}}
-
-        /* SECTIONS */
-
-        .section{padding:85px 0}
-        .section-head{text-align:center;margin-bottom:42px}
-        .section-head h2{
-            font-size:clamp(30px,4vw,45px);
-            letter-spacing:-2px;
-        }
-        .section-head p{color:var(--muted);font-size:14px;margin-top:12px}
-
-        .grid{
-            display:grid;
-            grid-template-columns:repeat(4,1fr);
-            gap:15px;
-        }
-        .card{
-            background:linear-gradient(145deg,#101d32,#091222);
-            border:1px solid #ffffff10;
-            border-radius:18px;
-            padding:23px;
-            transition:.3s;
-            position:relative;
-            overflow:hidden;
-        }
-        .card:before{
-            content:"";
-            position:absolute;
-            inset:0;
-            opacity:0;
-            transition:.3s;
-            background:radial-gradient(circle at 0 0,#087bff22,transparent 65%);
-        }
-        .card:hover{
-            transform:translateY(-6px);
-            border-color:#168cff70;
-            box-shadow:0 15px 40px #006dff12;
-        }
-        .card:hover:before{opacity:1}
-        .card>*{position:relative}
-        .card-icon{
-            width:43px;height:43px;
-            display:grid;place-items:center;
-            border-radius:13px;
-            background:#087bff20;
-            color:#54c9ff;
-            font-size:21px;
-            margin-bottom:20px;
-        }
-        .card h3{font-size:15px;margin-bottom:9px}
-        .card p{font-size:12px;color:var(--muted);line-height:1.7}
-        .tag{
-            display:inline-block;
-            margin-top:15px;
-            padding:5px 9px;
-            background:#087bff18;
-            color:#69caff;
-            border-radius:6px;
-            font-size:10px;
-            font-weight:800;
-        }
-        .download-panel{
-            border:1px solid #168cff45;
-            border-radius:24px;
-            padding:35px;
-            background:radial-gradient(ellipse at 100% 0,#087bff25,transparent 50%),#0a1425;
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            gap:25px;
-        }
-        .download-panel h3{font-size:25px;margin-bottom:9px}
-        .download-panel p{font-size:13px;color:var(--muted)}
-        .soon{
-            display:inline-block;
-            padding:7px 12px;
-            border-radius:8px;
-            background:#ffb52c18;
-            color:#ffc76b;
-            font-size:10px;
-            font-weight:900;
-            letter-spacing:1px;
-        }
-
-        /* PRICES */
-
-        .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-        .price-card{
-            padding:30px;
-            border:1px solid #ffffff14;
-            border-radius:20px;
-            background:linear-gradient(145deg,#101d32,#080f1d);
-            transition:.25s;
-        }
-        .price-card:hover{transform:translateY(-5px);border-color:#168cff80}
-        .price-card.featured{
-            border-color:#168cff90;
-            box-shadow:0 0 45px #087bff18;
-            background:linear-gradient(145deg,#102849,#091222);
-        }
-        .price-card h3{font-size:17px}
-        .price{
-            font-size:42px;
-            font-weight:900;
-            margin:20px 0 5px;
-            letter-spacing:-2px;
-        }
-        .price small{font-size:13px;color:var(--muted);letter-spacing:0}
-        .price-card p{color:var(--muted);font-size:12px;line-height:1.8}
-        .price-card ul{list-style:none;margin:25px 0}
-        .price-card li{font-size:12px;color:#c2d0e5;margin:12px 0}
-        .price-card li:before{content:"✓";color:#39c6ff;margin-right:10px}
-        .price-card .btn{width:100%}
-
-        /* OTHER PAGES */
-
-        .page h2{font-size:42px;letter-spacing:-2px;margin-bottom:15px}
-        .config-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-        .config-item{
-            padding:24px;
-            background:var(--panel);
-            border:1px solid var(--line);
-            border-radius:16px;
-        }
-        .config-item h3{margin-bottom:9px}
-        .config-item p{color:var(--muted);font-size:12px;line-height:1.7}
-        .auth-box{
-            max-width:430px;
-            margin:20px auto;
-            padding:35px;
-            background:var(--panel);
-            border:1px solid var(--line);
-            border-radius:20px;
-        }
-        .auth-box h2{text-align:center;font-size:27px;margin-bottom:10px}
-        .auth-box p{text-align:center;color:var(--muted);font-size:12px;margin-bottom:25px}
-        .field{
-            width:100%;
-            padding:14px;
-            margin:7px 0 13px;
-            border-radius:10px;
-            border:1px solid var(--line);
-            background:#050b16;
-            color:white;
-            outline:none;
-        }
-        .field:focus{border-color:#168cff}
-        .auth-box .btn{width:100%;margin-top:10px}
-        .notice{font-size:11px;color:#8295b2;margin-top:17px;line-height:1.7}
-
-        /* FOOTER */
-
-        footer{
-            border-top:1px solid #ffffff10;
-            padding:35px 7%;
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-            color:#7386a2;
-            font-size:11px;
-            gap:20px;
-        }
-        .footer-brand{
-            display:flex;
-            align-items:center;
-            gap:10px;
-            color:white;
-            font-weight:900;
-        }
-        .footer-brand img{width:35px;height:35px;object-fit:contain}
-        .mobile-menu{display:none}
-
-        /* MOBILE */
-
-        @media(max-width:900px){
-            .grid{grid-template-columns:repeat(2,1fr)}
-            .hero{grid-template-columns:1fr;padding:65px 0}
-            .preview{min-height:350px}
-            nav{gap:12px}
-            nav button{font-size:11px}
-        }
-        @media(max-width:620px){
-            header{height:70px;padding:0 18px}
-            .brand{font-size:17px}
-            .brand img{width:39px;height:39px}
-            nav{
-                display:none;
-                position:absolute;
-                top:70px;left:0;right:0;
-                padding:20px;
-                background:#080f1d;
-                flex-direction:column;
-            }
-            nav.open{display:flex}
-            .mobile-menu{display:block;background:none;border:0;color:white;font-size:25px}
-            header>.primary{display:none}
-            main{padding:0 18px}
-            .hero{padding:55px 0;gap:35px}
-            h1{letter-spacing:-3px}
-            .preview{min-height:290px}
-            .grid,.prices,.config-list{grid-template-columns:1fr}
-            .section{padding:60px 0}
-            .download-panel{align-items:flex-start;flex-direction:column;padding:25px}
-            footer{padding:25px 18px;flex-direction:column;text-align:center}
-            .page h2{font-size:34px}
-            .intro-logo{width:100px;height:100px}
-            .intro-content h1{font-size:clamp(22px,6vw,38px);letter-spacing:-1px}
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASvisuals — Мир станет светлее</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050914;--panel:#0b1425;--blue:#087bff;--cyan:#36c8ff;--white:#f5f8ff;--muted:#879bb9;--line:#1b3150}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 5%,#087bff24,transparent 35%),radial-gradient(ellipse at 90% 40%,#0055bb18,transparent 35%)}
+button{font:inherit;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:9999;background:#050914;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:introExit .9s ease 3.3s forwards}
+#intro:before{content:"";position:absolute;width:600px;height:600px;background:radial-gradient(circle,#087bff40,transparent 70%);animation:glowPulse 2s infinite alternate}
+.intro-content{position:relative;text-align:center;padding:20px;animation:introAppear 1.2s ease forwards}
+.intro-logo{width:140px;height:140px;object-fit:contain;filter:drop-shadow(0 0 35px #087bff90);animation:logoFloat 3s ease-in-out infinite}
+.intro-content h1{font-size:clamp(25px,5vw,55px);font-weight:900;letter-spacing:-2px;margin-top:25px;background:linear-gradient(90deg,#fff,#42baff,#087bff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.intro-line{height:2px;width:0;margin:30px auto 0;background:linear-gradient(90deg,transparent,#168cff,#48d4ff,transparent);animation:lineGrow 1.5s ease .5s forwards}
+@keyframes introAppear{from{opacity:0;transform:translateY(25px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes introExit{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes glowPulse{from{transform:scale(.8);opacity:.5}to{transform:scale(1.2);opacity:1}}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes lineGrow{to{width:220px}}
+header{position:sticky;top:0;z-index:100;height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#050914df;backdrop-filter:blur(22px);border-bottom:1px solid #ffffff0b}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:21px}
+.brand img{width:49px;height:49px;object-fit:contain}
+.brand span{letter-spacing:-.7px}
+nav{display:flex;gap:25px}
+nav button{border:0;background:none;color:#9aabc4;font-size:13px;font-weight:700;transition:.2s}
+nav button:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 23px;border-radius:11px;border:1px solid transparent;font-weight:800;text-decoration:none;transition:.25s}
+.primary{color:white;background:linear-gradient(110deg,#087bff,#20baff);box-shadow:0 0 30px #087bff35}
+.primary:hover{transform:translateY(-3px);box-shadow:0 0 40px #087bff75}
+.secondary{color:white;background:#ffffff08;border-color:#ffffff20}
+.secondary:hover{background:#ffffff14;border-color:#36c8ff80}
+main{max-width:1250px;margin:auto;padding:0 28px}
+.page{display:none;min-height:70vh;padding:75px 0}
+.page.active{display:block}
+.hero{min-height:670px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:80px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:30px;color:#8bdcff;background:#087bff18;border:1px solid #168cff40;font-size:11px;font-weight:800;letter-spacing:1px}
+.dot{width:7px;height:7px;border-radius:50%;background:#30d9ff;box-shadow:0 0 12px #30d9ff}
+h1{font-size:clamp(46px,6.5vw,82px);line-height:1.03;letter-spacing:-5px;margin:25px 0}
+.gradient{background:linear-gradient(100deg,#fff 10%,#65caff 55%,#087bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:510px;color:var(--muted);line-height:1.9;font-size:15px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:24px;color:#6f83a2;font-size:11px}
+.preview{position:relative;min-height:420px;border-radius:28px;border:1px solid #258bff40;background:radial-gradient(ellipse at 50% 45%,#087bff35,transparent 60%),linear-gradient(145deg,#10213a,#080e1b 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 25px 100px #006dff20,inset 0 0 50px #168cff0b}
+.preview:before{content:"";position:absolute;width:310px;height:310px;border:1px solid #36c8ff35;border-radius:50%;box-shadow:0 0 70px #087bff25,inset 0 0 70px #087bff18;animation:orbit 18s linear infinite}
+.preview:after{content:"";position:absolute;width:390px;height:390px;border:1px dashed #36c8ff25;border-radius:50%;animation:orbit 28s linear infinite reverse}
+.preview img{width:65%;max-width:300px;object-fit:contain;z-index:2;filter:drop-shadow(0 0 35px #087bff80);animation:float 5s ease-in-out infinite}
+.preview-label{position:absolute;bottom:24px;left:25px;right:25px;display:flex;justify-content:space-between;z-index:3;color:#8da6c8;font-size:11px;font-weight:800;letter-spacing:1px}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head h2{font-size:clamp(30px,4vw,45px);letter-spacing:-2px}
+.section-head p{color:var(--muted);font-size:14px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:linear-gradient(145deg,#101d32,#091222);border:1px solid #ffffff10;border-radius:18px;padding:23px;transition:.3s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;opacity:0;transition:.3s;background:radial-gradient(circle at 0 0,#087bff22,transparent 65%)}
+.card:hover{transform:translateY(-6px);border-color:#168cff70;box-shadow:0 15px 40px #006dff12}
+.card:hover:before{opacity:1}
+.card>*{position:relative}
+.card-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#087bff20;color:#54c9ff;font-size:21px;margin-bottom:20px}
+.card h3{font-size:15px;margin-bottom:9px}
+.card p{font-size:12px;color:var(--muted);line-height:1.7}
+.tag{display:inline-block;margin-top:15px;padding:5px 9px;background:#087bff18;color:#69caff;border-radius:6px;font-size:10px;font-weight:800}
+.download-panel{border:1px solid #168cff45;border-radius:24px;padding:35px;background:radial-gradient(ellipse at 100% 0,#087bff25,transparent 50%),#0a1425;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.download-panel h3{font-size:25px;margin-bottom:9px}
+.download-panel p{font-size:13px;color:var(--muted)}
+.soon{display:inline-block;padding:7px 12px;border-radius:8px;background:#ffb52c18;color:#ffc76b;font-size:10px;font-weight:900;letter-spacing:1px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price-card{padding:30px;border:1px solid #ffffff14;border-radius:20px;background:linear-gradient(145deg,#101d32,#080f1d);transition:.25s}
+.price-card:hover{transform:translateY(-5px);border-color:#168cff80}
+.price-card.featured{border-color:#168cff90;box-shadow:0 0 45px #087bff18;background:linear-gradient(145deg,#102849,#091222)}
+.price-card h3{font-size:17px}
+.price{font-size:42px;font-weight:900;margin:20px 0 5px;letter-spacing:-2px}
+.price-card p{color:var(--muted);font-size:12px;line-height:1.8}
+.price-card ul{list-style:none;margin:25px 0}
+.price-card li{font-size:12px;color:#c2d0e5;margin:12px 0}
+.price-card li:before{content:"✓";color:#39c6ff;margin-right:10px}
+.price-card .btn{width:100%}
+.page h2{font-size:42px;letter-spacing:-2px;margin-bottom:15px}
+.config-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.config-item{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.config-item h3{margin-bottom:9px}
+.config-item p{color:var(--muted);font-size:12px;line-height:1.7}
+.auth-box{max-width:430px;margin:20px auto;padding:35px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.auth-box h2{text-align:center;font-size:27px;margin-bottom:10px}
+.auth-box p{text-align:center;color:var(--muted);font-size:12px;margin-bottom:25px}
+.field{width:100%;padding:14px;margin:7px 0 13px;border-radius:10px;border:1px solid var(--line);background:#050b16;color:white;outline:none}
+.field:focus{border-color:#168cff}
+.auth-box .btn{width:100%;margin-top:10px}
+.notice{font-size:11px;color:#8295b2;margin-top:17px;line-height:1.7;min-height:16px}
+footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:center;justify-content:space-between;color:#7386a2;font-size:11px;gap:20px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:white;font-weight:900}
+.footer-brand img{width:35px;height:35px;object-fit:contain}
+.mobile-menu{display:none}
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.hero{grid-template-columns:1fr;padding:65px 0}
+.preview{min-height:350px}
+nav{gap:12px}
+nav button{font-size:11px}
+}
+@media(max-width:620px){
+header{height:70px;padding:0 18px}
+.brand{font-size:17px}
+.brand img{width:39px;height:39px}
+nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#080f1d;flex-direction:column}
+nav.open{display:flex}
+.mobile-menu{display:block;background:none;border:0;color:white;font-size:25px}
+header>.primary{display:none}
+main{padding:0 18px}
+.hero{padding:55px 0;gap:35px}
+h1{letter-spacing:-3px}
+.preview{min-height:290px}
+.grid,.prices,.config-list{grid-template-columns:1fr}
+.section{padding:60px 0}
+.download-panel{align-items:flex-start;flex-direction:column;padding:25px}
+footer{padding:25px 18px;flex-direction:column;text-align:center}
+.page h2{font-size:34px}
+.intro-logo{width:100px;height:100px}
+.intro-content h1{font-size:clamp(22px,6vw,38px);letter-spacing:-1px}
+}
+</style>
 </head>
-
 <body>
 
-<!-- ЗАСТАВКА -->
 <div id="intro">
-    <div class="intro-content">
-        <img src="logo.png" alt="ASvisuals" class="intro-logo">
-        <h1>c ASvisuals мир станет светлее</h1>
-        <div class="intro-line"></div>
-    </div>
+  <div class="intro-content">
+    <img src="logo.png" alt="ASvisuals" class="intro-logo">
+    <h1>c ASvisuals мир станет светлее</h1>
+    <div class="intro-line"></div>
+  </div>
 </div>
 
-<!-- ШАПКА -->
 <header>
-    <div class="brand">
-        <img src="logo.png" alt="ASvisuals">
-        <span>AS<span class="gradient">visuals</span></span>
-    </div>
-
-    <nav id="nav">
-        <button onclick="showPage('home')">Главная</button>
-        <button onclick="showPage('features')">Функции</button>
-        <button onclick="showPage('downloads')">Загрузки</button>
-        <button onclick="showPage('configs')">Конфиги</button>
-        <button onclick="showPage('pricing')">Цены</button>
-    </nav>
-
-    <button class="btn primary" onclick="showPage('login')">Аккаунт ↗</button>
-    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <div class="brand">
+    <img src="logo.png" alt="ASvisuals">
+    <span>AS<span class="gradient">visuals</span></span>
+  </div>
+  <nav id="nav">
+    <button onclick="showPage('home')">Главная</button>
+    <button onclick="showPage('features')">Функции</button>
+    <button onclick="showPage('downloads')">Загрузки</button>
+    <button onclick="showPage('configs')">Конфиги</button>
+    <button onclick="showPage('pricing')">Цены</button>
+  </nav>
+  <button class="btn primary" onclick="showPage('login')">Аккаунт ↗</button>
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
 </header>
 
 <main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> MINECRAFT VISUAL CLIENT</div>
+      <h1>Мир станет<br><span class="gradient">светлее.</span></h1>
+      <p>ASvisuals — визуальный клиент для Minecraft, созданный для тех, кто ценит стиль, атмосферу и внимание к деталям.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="showPage('downloads')">Скачать клиент ↗</button>
+        <button class="btn secondary" onclick="showPage('features')">Возможности</button>
+      </div>
+      <div class="hero-note">✦ ASvisuals — больше, чем просто визуал</div>
+    </div>
+    <div class="preview">
+      <img src="logo.png" alt="ASvisuals logo">
+      <div class="preview-label"><span>ASVISUALS CLIENT</span><span>VERSION 1.2.0</span></div>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>Всё в одном <span class="gradient">клиенте.</span></h2><p>Инструменты и визуальные настройки для твоего игрового опыта.</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-icon">✦</div><h3>Custom World</h3><p>Настраивай атмосферу игрового мира.</p></article>
+      <article class="card"><div class="card-icon">❋</div><h3>World Particles</h3><p>Добавь красивые визуальные эффекты.</p></article>
+      <article class="card"><div class="card-icon">◈</div><h3>Low Fire</h3><p>Измени отображение огня.</p></article>
+      <article class="card"><div class="card-icon">⌖</div><h3>Better Near</h3><p>Настройки отображения окружения.</p></article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="download-panel">
+      <div><h3>Готов попробовать ASvisuals?</h3><p>Скачай доступную версию клиента.</p></div>
+      <button class="btn primary" onclick="showPage('downloads')">К загрузкам ↗</button>
+    </div>
+  </section>
+</section>
 
-    <!-- ГЛАВНАЯ -->
-    <section id="home" class="page active">
-        <div class="hero">
-            <div>
-                <div class="eyebrow"><span class="dot"></span> MINECRAFT VISUAL CLIENT</div>
-                <h1>Мир станет<br><span class="gradient">светлее.</span></h1>
-                <p>ASvisuals — визуальный клиент для Minecraft, созданный для тех, кто ценит стиль, атмосферу и внимание к деталям.</p>
-                <div class="hero-actions">
-                    <button class="btn primary" onclick="showPage('downloads')">Скачать клиент ↗</button>
-                    <button class="btn secondary" onclick="showPage('features')">Возможности</button>
-                </div>
-                <div class="hero-note">✦ ASvisuals — больше, чем просто визуал</div>
-            </div>
+<section id="features" class="page">
+  <div class="section-head"><div class="eyebrow">ASVISUALS FEATURES</div><h2>Функции <span class="gradient">клиента.</span></h2><p>Визуальные возможности ASvisuals.</p></div>
+  <div class="grid">
+    <article class="card"><div class="card-icon">✦</div><h3>Custom World</h3><p>Персонализация внешнего вида игрового мира.</p></article>
+    <article class="card"><div class="card-icon">❋</div><h3>World Particles</h3><p>Визуальные частицы и эффекты.</p></article>
+    <article class="card"><div class="card-icon">🔥</div><h3>Low Fire</h3><p>Изменение отображения огня.</p></article>
+    <article class="card"><div class="card-icon">◈</div><h3>Better Near</h3><p>Дополнительные настройки окружения.</p></article>
+    <article class="card"><div class="card-icon">✋</div><h3>Custom Hand</h3><p>Настройка отображения руки.</p></article>
+    <article class="card"><div class="card-icon">▣</div><h3>Custom HUD</h3><p>Персонализация игрового интерфейса.</p></article>
+    <article class="card"><div class="card-icon">⌕</div><h3>Function Search</h3><p>Поиск нужных настроек.</p></article>
+    <article class="card"><div class="card-icon">◉</div><h3>Discord RPC</h3><p>Отображение игрового статуса в Discord.</p></article>
+  </div>
+</section>
 
-            <div class="preview">
-                <img src="logo.png" alt="ASvisuals logo">
-                <div class="preview-label">
-                    <span>ASVISUALS CLIENT</span>
-                    <span>VERSION 1.2.0</span>
-                </div>
-            </div>
-        </div>
+<section id="downloads" class="page">
+  <div class="section-head"><div class="eyebrow">DOWNLOAD CENTER</div><h2>Загрузки <span class="gradient">ASvisuals.</span></h2><p>Выбери нужную версию клиента.</p></div>
+  <div class="config-list">
+    <div class="config-item">
+      <span class="tag">BETA RELEASE</span>
+      <h3 style="margin-top:17px">ASvisuals 1.1.0</h3>
+      <p>Доступная beta-версия клиента.</p>
+      <button class="btn primary" style="margin-top:20px;width:100%" onclick="protectedDownload()">Скачать ↓</button>
+    </div>
+    <div class="config-item"><span class="soon">СКОРО</span><h3 style="margin-top:17px">ASvisuals 1.2.0</h3><p>Новая версия клиента в разработке.</p><button class="btn secondary" style="margin-top:20px;width:100%" disabled>Скоро</button></div>
+    <div class="config-item"><span class="soon">СКОРО</span><h3 style="margin-top:17px">ASvisuals Launcher</h3><p>Отдельный лаунчер для удобного запуска.</p><button class="btn secondary" style="margin-top:20px;width:100%" disabled>Скоро</button></div>
+  </div>
+  <p class="notice">Перед установкой проверь совместимость версии Minecraft и Fabric.</p>
+</section>
 
-        <section class="section">
-            <div class="section-head">
-                <h2>Всё в одном <span class="gradient">клиенте.</span></h2>
-                <p>Инструменты и визуальные настройки для твоего игрового опыта.</p>
-            </div>
-            <div class="grid">
-                <article class="card"><div class="card-icon">✦</div><h3>Custom World</h3><p>Настраивай атмосферу игрового мира.</p></article>
-                <article class="card"><div class="card-icon">❋</div><h3>World Particles</h3><p>Добавь красивые визуальные эффекты.</p></article>
-                <article class="card"><div class="card-icon">◈</div><h3>Low Fire</h3><p>Измени отображение огня.</p></article>
-                <article class="card"><div class="card-icon">⌖</div><h3>Better Near</h3><p>Настройки отображения окружения.</p></article>
-            </div>
-        </section>
+<section id="configs" class="page">
+  <div class="section-head"><div class="eyebrow">CONFIG CENTER</div><h2>Конфиги <span class="gradient">клиента.</span></h2><p>Раздел для будущих конфигураций ASvisuals.</p></div>
+  <div class="config-list">
+    <div class="config-item"><h3>Default Config</h3><p>Базовая конфигурация клиента.</p><span class="soon">СКОРО</span></div>
+    <div class="config-item"><h3>Blue Style</h3><p>Конфигурация с синим визуальным стилем.</p><span class="soon">СКОРО</span></div>
+    <div class="config-item"><h3>Minimal Style</h3><p>Минималистичная конфигурация.</p><span class="soon">СКОРО</span></div>
+  </div>
+</section>
 
-        <section class="section">
-            <div class="download-panel">
-                <div>
-                    <h3>Готов попробовать ASvisuals?</h3>
-                    <p>Скачай доступную версию клиента.</p>
-                </div>
-                <button class="btn primary" onclick="showPage('downloads')">К загрузкам ↗</button>
-            </div>
-        </section>
-    </section>
+<section id="pricing" class="page">
+  <div class="section-head"><div class="eyebrow">ASVISUALS ACCESS</div><h2>Выбери свой <span class="gradient">доступ.</span></h2><p>Тарифы проекта ASvisuals.</p></div>
+  <div class="prices">
+    <div class="price-card"><h3>30 дней</h3><div class="price">50 ₽</div><p>Доступ на один месяц.</p><ul><li>Доступ к клиенту</li><li>Обновления в период доступа</li></ul><button class="btn secondary" onclick="alert('Оплата пока не подключена.')">Выбрать</button></div>
+    <div class="price-card featured"><span class="tag">ПОПУЛЯРНЫЙ</span><h3 style="margin-top:15px">90 дней</h3><div class="price">150 ₽</div><p>Доступ на три месяца.</p><ul><li>Доступ к клиенту</li><li>Обновления в период доступа</li></ul><button class="btn primary" onclick="alert('Оплата пока не подключена.')">Выбрать</button></div>
+    <div class="price-card"><h3>Навсегда</h3><div class="price">250 ₽</div><p>Пожизненный доступ.</p><ul><li>Доступ к клиенту</li><li>Обновления проекта</li></ul><button class="btn secondary" onclick="alert('Оплата пока не подключена.')">Выбрать</button></div>
+  </div>
+</section>
 
-    <!-- ФУНКЦИИ -->
-    <section id="features" class="page">
-        <div class="section-head">
-            <div class="eyebrow">ASVISUALS FEATURES</div>
-            <h2>Функции <span class="gradient">клиента.</span></h2>
-            <p>Визуальные возможности ASvisuals.</p>
-        </div>
-
-        <div class="grid">
-            <article class="card"><div class="card-icon">✦</div><h3>Custom World</h3><p>Персонализация внешнего вида игрового мира.</p></article>
-            <article class="card"><div class="card-icon">❋</div><h3>World Particles</h3><p>Визуальные частицы и эффекты.</p></article>
-            <article class="card"><div class="card-icon">🔥</div><h3>Low Fire</h3><p>Изменение отображения огня.</p></article>
-            <article class="card"><div class="card-icon">◈</div><h3>Better Near</h3><p>Дополнительные настройки окружения.</p></article>
-            <article class="card"><div class="card-icon">✋</div><h3>Custom Hand</h3><p>Настройка отображения руки.</p></article>
-            <article class="card"><div class="card-icon">▣</div><h3>Custom HUD</h3><p>Персонализация игрового интерфейса.</p></article>
-            <article class="card"><div class="card-icon">⌕</div><h3>Function Search</h3><p>Поиск нужных настроек.</p></article>
-            <article class="card"><div class="card-icon">◉</div><h3>Discord RPC</h3><p>Отображение игрового статуса в Discord.</p></article>
-        </div>
-    </section>
-
-    <!-- ЗАГРУЗКИ -->
-    <section id="downloads" class="page">
-        <div class="section-head">
-            <div class="eyebrow">DOWNLOAD CENTER</div>
-            <h2>Загрузки <span class="gradient">ASvisuals.</span></h2>
-            <p>Выбери нужную версию клиента.</p>
-        </div>
-
-        <div class="config-list">
-            <div class="config-item">
-                <span class="tag">BETA RELEASE</span>
-                <h3 style="margin-top:17px">ASvisuals 1.1.0</h3>
-                <p>Доступная beta-версия клиента.</p>
-                <a class="btn primary" style="margin-top:20px;width:100%"
-                   href="https://www.dropbox.com/scl/fi/1uyekygsz4b66j35eiy2y/ASvisuals-1.1.0.jar?rlkey=x5aiphhwu6iug31f0vhh0xvt1&st=04as5sr2&dl=1">
-                    Скачать ↓</a>
-            </div>
-
-            <div class="config-item">
-                <span class="soon">СКОРО</span>
-                <h3 style="margin-top:17px">ASvisuals 1.2.0</h3>
-                <p>Новая версия клиента в разработке.</p>
-                <button class="btn secondary" style="margin-top:20px;width:100%" disabled>Скоро</button>
-            </div>
-
-            <div class="config-item">
-                <span class="soon">СКОРО</span>
-                <h3 style="margin-top:17px">ASvisuals Launcher</h3>
-                <p>Отдельный лаунчер для удобного запуска.</p>
-                <button class="btn secondary" style="margin-top:20px;width:100%" disabled>Скоро</button>
-            </div>
-        </div>
-
-        <p class="notice">Перед установкой проверь совместимость версии Minecraft и Fabric.</p>
-    </section>
-
-    <!-- КОНФИГИ -->
-    <section id="configs" class="page">
-        <div class="section-head">
-            <div class="eyebrow">CONFIG CENTER</div>
-            <h2>Конфиги <span class="gradient">клиента.</span></h2>
-            <p>Раздел для будущих конфигураций ASvisuals.</p>
-        </div>
-
-        <div class="config-list">
-            <div class="config-item">
-                <h3>Default Config</h3>
-                <p>Базовая конфигурация клиента.</p>
-                <span class="soon">СКОРО</span>
-            </div>
-            <div class="config-item">
-                <h3>Blue Style</h3>
-                <p>Конфигурация с синим визуальным стилем.</p>
-                <span class="soon">СКОРО</span>
-            </div>
-            <div class="config-item">
-                <h3>Minimal Style</h3>
-                <p>Минималистичная конфигурация.</p>
-                <span class="soon">СКОРО</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ЦЕНЫ -->
-    <section id="pricing" class="page">
-        <div class="section-head">
-            <div class="eyebrow">ASVISUALS ACCESS</div>
-            <h2>Выбери свой <span class="gradient">доступ.</span></h2>
-            <p>Тарифы проекта ASvisuals.</p>
-        </div>
-
-        <div class="prices">
-            <div class="price-card">
-                <h3>30 дней</h3>
-                <div class="price">50 ₽</div>
-                <p>Доступ на один месяц.</p>
-                <ul><li>Доступ к клиенту</li><li>Обновления в период доступа</li></ul>
-                <button class="btn secondary" onclick="alert('Оплата пока не подключена.')">Выбрать</button>
-            </div>
-
-            <div class="price-card featured">
-                <span class="tag">ПОПУЛЯРНЫЙ</span>
-                <h3 style="margin-top:15px">90 дней</h3>
-                <div class="price">150 ₽</div>
-                <p>Доступ на три месяца.</p>
-                <ul><li>Доступ к клиенту</li><li>Обновления в период доступа</li></ul>
-                <button class="btn primary" onclick="alert('Оплата пока не подключена.')">Выбрать</button>
-            </div>
-
-            <div class="price-card">
-                <h3>Навсегда</h3>
-                <div class="price">250 ₽</div>
-                <p>Пожизненный доступ.</p>
-                <ul><li>Доступ к клиенту</li><li>Обновления проекта</li></ul>
-                <button class="btn secondary" onclick="alert('Оплата пока не подключена.')">Выбрать</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- АККАУНТ -->
-    <section id="login" class="page">
-        <div class="auth-box">
-            <h2>Твой <span class="gradient">аккаунт.</span></h2>
-            <p>Вход в личный кабинет ASvisuals.</p>
-            <input class="field" type="email" placeholder="Электронная почта">
-            <input class="field" type="password" placeholder="Пароль">
-            <button class="btn primary" onclick="alert('Авторизация пока не подключена. Нужна настройка Firebase.')">Войти ↗</button>
-            <button class="btn secondary" onclick="alert('Регистрация пока не подключена.')">Создать аккаунт</button>
-            <div class="notice">Авторизация и Google-вход появятся после подключения Firebase.</div>
-        </div>
-    </section>
-
+<section id="login" class="page">
+  <div class="auth-box">
+    <h2>Твой <span class="gradient">аккаунт.</span></h2>
+    <p id="authDescription">Вход в личный кабинет ASvisuals.</p>
+    <div id="authForm">
+      <input id="email" class="field" type="email" placeholder="Электронная почта" autocomplete="email">
+      <input id="password" class="field" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button class="btn primary" onclick="login()">Войти ↗</button>
+      <button class="btn secondary" onclick="register()">Создать аккаунт</button>
+      <button class="btn secondary" onclick="resetPassword()">Забыли пароль?</button>
+    </div>
+    <div id="userPanel" style="display:none">
+      <p>Ты вошёл как:</p>
+      <p id="userEmail" style="color:#55caff;word-break:break-all"></p>
+      <button class="btn secondary" onclick="logout()">Выйти</button>
+    </div>
+    <div id="authMessage" class="notice" role="status">Авторизация ASvisuals через Firebase.</div>
+  </div>
+</section>
 </main>
 
-<!-- FOOTER -->
 <footer>
-    <div class="footer-brand">
-        <img src="logo.png" alt="">
-        ASvisuals
-    </div>
-    <div>ASvisuals — Мир светлее.</div>
-    <div>© 2026 ASvisuals. All rights reserved.</div>
+  <div class="footer-brand"><img src="logo.png" alt="">ASvisuals</div>
+  <div>ASvisuals — Мир светлее.</div>
+  <div>© 2026 ASvisuals. All rights reserved.</div>
 </footer>
 
 <script>
-    function showPage(id){
-        document.querySelectorAll('.page').forEach(page=>{
-            page.classList.remove('active');
-        });
-
-        const page=document.getElementById(id);
-        if(page) page.classList.add('active');
-
-        document.getElementById('nav').classList.remove('open');
-        window.scrollTo({top:0,behavior:'smooth'});
-    }
-
-    function toggleMenu(){
-        document.getElementById('nav').classList.toggle('open');
-    }
+function showPage(id){
+  document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+  const page=document.getElementById(id);
+  if(page)page.classList.add('active');
+  document.getElementById('nav').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){
+  document.getElementById('nav').classList.toggle('open');
+}
 </script>
 
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyBGUt02D-3PwBhMcwJVo3SP_qm3YuTRWcw",
+  authDomain:"asvisuals-fdb03.firebaseapp.com",
+  projectId:"asvisuals-fdb03",
+  storageBucket:"asvisuals-fdb03.firebasestorage.app",
+  messagingSenderId:"148405531144",
+  appId:"1:148405531144:web:1f94a8d46e715813f157bd",
+  measurementId:"G-B2QR7LKPKF"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const DOWNLOAD_URL="https://www.dropbox.com/scl/fi/1uyekygsz4b66j35eiy2y/ASvisuals-1.1.0.jar?rlkey=x5aiphhwu6iug31f0vhh0xvt1&st=04as5sr2&dl=1";
+
+const emailInput=document.getElementById("email");
+const passwordInput=document.getElementById("password");
+const authMessage=document.getElementById("authMessage");
+
+function message(text,isError=false){
+  authMessage.textContent=text;
+  authMessage.style.color=isError?"#ff7777":"#55caff";
+}
+
+function errorText(error){
+  const errors={
+    "auth/email-already-in-use":"Этот email уже зарегистрирован.",
+    "auth/invalid-email":"Проверь правильность email.",
+    "auth/weak-password":"Пароль должен содержать минимум 6 символов.",
+    "auth/invalid-credential":"Неверный email или пароль.",
+    "auth/user-not-found":"Аккаунт с таким email не найден.",
+    "auth/wrong-password":"Неверный пароль.",
+    "auth/too-many-requests":"Слишком много попыток. Попробуй позже.",
+    "auth/network-request-failed":"Проверь подключение к интернету.",
+    "auth/configuration-not-found":"Firebase Authentication не настроен. Проверь Email/Password.",
+    "auth/unauthorized-domain":"Добавь домен сайта в Firebase Authentication → Settings → Authorized domains."
+  };
+  return errors[error.code]||("Ошибка Firebase: "+error.message);
+}
+
+window.login=async function(){
+  const email=emailInput.value.trim();
+  const password=passwordInput.value;
+  if(!email||!password){message("Заполни email и пароль.",true);return;}
+  try{
+    message("Выполняется вход...");
+    await signInWithEmailAndPassword(auth,email,password);
+    message("Ты успешно вошёл в аккаунт!");
+  }catch(error){message(errorText(error),true);}
+};
+
+window.register=async function(){
+  const email=emailInput.value.trim();
+  const password=passwordInput.value;
+  if(!email||!password){message("Заполни email и пароль.",true);return;}
+  if(password.length<6){message("Пароль должен содержать минимум 6 символов.",true);return;}
+  try{
+    message("Создаём аккаунт...");
+    await createUserWithEmailAndPassword(auth,email,password);
+    message("Аккаунт успешно создан!");
+  }catch(error){message(errorText(error),true);}
+};
+
+window.logout=async function(){
+  try{
+    await signOut(auth);
+    message("Ты вышел из аккаунта.");
+  }catch(error){message(errorText(error),true);}
+};
+
+window.resetPassword=async function(){
+  const email=emailInput.value.trim();
+  if(!email){message("Сначала введи свой email.",true);return;}
+  try{
+    await sendPasswordResetEmail(auth,email);
+    message("Письмо для сброса пароля отправлено на почту.");
+  }catch(error){message(errorText(error),true);}
+};
+
+window.protectedDownload=function(){
+  if(!auth.currentUser){
+    message("Для скачивания сначала войди в аккаунт.",true);
+    showPage("login");
+    return;
+  }
+  window.location.href=DOWNLOAD_URL;
+};
+
+onAuthStateChanged(auth,user=>{
+  const form=document.getElementById("authForm");
+  const panel=document.getElementById("userPanel");
+  document.getElementById("authDescription").textContent=
+    user?"Добро пожаловать в ASvisuals!":"Вход в личный кабинет ASvisuals.";
+  if(user){
+    form.style.display="none";
+    panel.style.display="block";
+    document.getElementById("userEmail").textContent=user.email||"Пользователь";
+    message("Ты авторизован.");
+  }else{
+    form.style.display="block";
+    panel.style.display="none";
+  }
+});
+</script>
 </body>
 </html>
