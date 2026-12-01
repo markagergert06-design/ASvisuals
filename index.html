@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -12,6 +13,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 5%,#087bff24,transparent 35%),radial-gradient(ellipse at 90% 40%,#0055bb18,transparent 35%)}
 button{font:inherit;cursor:pointer}
+
 #intro{position:fixed;inset:0;z-index:9999;background:#050914;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:introExit .9s ease 3.3s forwards}
 #intro:before{content:"";position:absolute;width:600px;height:600px;background:radial-gradient(circle,#087bff40,transparent 70%);animation:glowPulse 2s infinite alternate}
 .intro-content{position:relative;text-align:center;padding:20px;animation:introAppear 1.2s ease forwards}
@@ -23,6 +25,47 @@ button{font:inherit;cursor:pointer}
 @keyframes glowPulse{from{transform:scale(.8);opacity:.5}to{transform:scale(1.2);opacity:1}}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes lineGrow{to{width:220px}}
+
+.discord-banner{
+  position:relative;
+  z-index:101;
+  width:100%;
+  padding:13px 20px;
+  text-align:center;
+  background:linear-gradient(90deg,#5865f2,#087bff,#5865f2);
+  background-size:200% 100%;
+  color:white;
+  font-size:13px;
+  font-weight:800;
+  animation:discordSlide .8s ease both,discordGradient 6s linear infinite;
+}
+.discord-banner a{
+  display:inline-block;
+  margin-left:12px;
+  padding:7px 15px;
+  border-radius:8px;
+  background:white;
+  color:#5865f2;
+  text-decoration:none;
+  font-weight:900;
+  transition:.25s;
+}
+.discord-banner a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 20px #0003;
+}
+@keyframes discordSlide{
+  from{opacity:0;transform:translateY(-100%)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes discordGradient{
+  to{background-position:200% 0}
+}
+@media(max-width:620px){
+  .discord-banner{font-size:11px;padding:12px 8px}
+  .discord-banner a{margin-left:5px;padding:6px 10px}
+}
+
 header{position:sticky;top:0;z-index:100;height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#050914df;backdrop-filter:blur(22px);border-bottom:1px solid #ffffff0b}
 .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:21px}
 .brand img{width:49px;height:49px;object-fit:contain}
@@ -67,6 +110,8 @@ h1{font-size:clamp(46px,6.5vw,82px);line-height:1.03;letter-spacing:-5px;margin:
 .card h3{font-size:15px;margin-bottom:9px}
 .card p{font-size:12px;color:var(--muted);line-height:1.7}
 .tag{display:inline-block;margin-top:15px;padding:5px 9px;background:#087bff18;color:#69caff;border-radius:6px;font-size:10px;font-weight:800}
+.beta{display:inline-block;padding:7px 12px;border-radius:8px;background:#087bff20;color:#69caff;font-size:10px;font-weight:900;letter-spacing:1px}
+.beta-warning{margin-top:10px!important;color:#ffc76b!important}
 .download-panel{border:1px solid #168cff45;border-radius:24px;padding:35px;background:radial-gradient(ellipse at 100% 0,#087bff25,transparent 50%),#0a1425;display:flex;align-items:center;justify-content:space-between;gap:25px}
 .download-panel h3{font-size:25px;margin-bottom:9px}
 .download-panel p{font-size:13px;color:var(--muted)}
@@ -103,6 +148,14 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
 </style>
 </head>
 <body>
+
+<div class="discord-banner">
+  ✦ Заходи в наш Discord-канал!
+  <a href="https://discord.gg/n6eHUJNq2" target="_blank" rel="noopener noreferrer">
+    ПРИСОЕДИНИТЬСЯ ↗
+  </a>
+</div>
+
 <div id="intro">
   <div class="intro-content">
     <img src="logo.png" alt="ASvisuals" class="intro-logo">
@@ -110,6 +163,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     <div class="intro-line"></div>
   </div>
 </div>
+
 <header>
   <div class="brand">
     <img src="logo.png" alt="ASvisuals">
@@ -125,6 +179,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
   <button class="btn primary" onclick="showPage('login')">Аккаунт ↗</button>
   <button class="mobile-menu" onclick="toggleMenu()">☰</button>
 </header>
+
 <main>
 <section id="home" class="page active">
   <div class="hero">
@@ -143,6 +198,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
       <div class="preview-label"><span>ASVISUALS CLIENT</span><span>VERSION 1.2.0</span></div>
     </div>
   </div>
+
   <section class="section">
     <div class="section-head"><h2>Всё в одном <span class="gradient">клиенте.</span></h2><p>Инструменты и визуальные настройки для твоего игрового опыта.</p></div>
     <div class="grid">
@@ -152,6 +208,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
       <article class="card"><div class="card-icon">⌖</div><h3>Better Near</h3><p>Настройки отображения окружения.</p></article>
     </div>
   </section>
+
   <section class="section">
     <div class="download-panel">
       <div><h3>Готов попробовать ASvisuals?</h3><p>Скачай доступную версию клиента.</p></div>
@@ -159,6 +216,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     </div>
   </section>
 </section>
+
 <section id="features" class="page">
   <div class="section-head"><div class="eyebrow">ASVISUALS FEATURES</div><h2>Функции <span class="gradient">клиента.</span></h2><p>Визуальные возможности ASvisuals.</p></div>
   <div class="grid">
@@ -172,6 +230,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     <article class="card"><div class="card-icon">◉</div><h3>Discord RPC</h3><p>Отображение игрового статуса в Discord.</p></article>
   </div>
 </section>
+
 <section id="downloads" class="page">
   <div class="section-head"><div class="eyebrow">DOWNLOAD CENTER</div><h2>Загрузки <span class="gradient">ASvisuals.</span></h2><p>Выбери нужную версию клиента.</p></div>
   <div class="config-list">
@@ -181,16 +240,19 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
       <p>Эта версия больше не поддерживается и недоступна для скачивания.</p>
       <button class="btn secondary" style="margin-top:20px;width:100%;opacity:.6;cursor:not-allowed" disabled>Невозможно скачать — слишком старая версия</button>
     </div>
+
     <div class="config-item">
       <span class="soon">СКОРО</span>
       <h3 style="margin-top:17px">ASvisuals 1.2.0</h3>
       <p>Новая версия клиента в разработке.</p>
       <button class="btn secondary" style="margin-top:20px;width:100%" disabled>Скоро</button>
     </div>
+
     <div class="config-item">
-      <span class="tag">RELEASE 1.0.0</span>
+      <span class="beta">БЕТА</span>
       <h3 style="margin-top:17px">ASvisuals Launcher</h3>
       <p>Отдельный лаунчер для удобного запуска ASvisuals.</p>
+      <p class="beta-warning">Бета-версия лаунчера. Возможны баги и нестабильная работа.</p>
       <a class="btn primary" style="margin-top:20px;width:100%"
          href="https://www.dropbox.com/scl/fi/eeguer5p8ecz3ufzkwfxo/ASvisualsLauncher-1.0.0.exe?rlkey=2ozunh28s63knpokwwsjf72v7&st=gwaifx9l&dl=1"
          target="_blank" rel="noopener noreferrer" download>
@@ -200,6 +262,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
   </div>
   <p class="notice">Перед установкой проверь совместимость версии Minecraft и Fabric.</p>
 </section>
+
 <section id="configs" class="page">
   <div class="section-head"><div class="eyebrow">CONFIG CENTER</div><h2>Конфиги <span class="gradient">клиента.</span></h2><p>Раздел для будущих конфигураций ASvisuals.</p></div>
   <div class="config-list">
@@ -208,6 +271,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     <div class="config-item"><h3>Minimal Style</h3><p>Минималистичная конфигурация.</p><span class="soon">СКОРО</span></div>
   </div>
 </section>
+
 <section id="pricing" class="page">
   <div class="section-head"><div class="eyebrow">ASVISUALS ACCESS</div><h2>Выбери свой <span class="gradient">доступ.</span></h2><p>Тарифы проекта ASvisuals.</p></div>
   <div class="prices">
@@ -216,6 +280,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     <div class="price-card"><h3>Навсегда</h3><div class="price">250 ₽</div><p>Пожизненный доступ.</p><ul><li>Доступ к клиенту</li><li>Обновления проекта</li></ul><button class="btn secondary" onclick="alert('Оплата пока не подключена.')">Выбрать</button></div>
   </div>
 </section>
+
 <section id="login" class="page">
   <div class="auth-box">
     <h2>Твой <span class="gradient">аккаунт.</span></h2>
@@ -225,11 +290,13 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
   </div>
 </section>
 </main>
+
 <footer>
   <div class="footer-brand"><img src="logo.png" alt="">ASvisuals</div>
   <div>ASvisuals — Мир светлее.</div>
   <div>© 2026 ASvisuals. All rights reserved.</div>
 </footer>
+
 <script>
 function showPage(id){
   document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
