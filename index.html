@@ -120,6 +120,8 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
 .error-icon{font-size:44px;margin-bottom:12px}
 .auth-link{text-align:center;margin-top:14px;font-size:12px;color:var(--muted)}
 .auth-link button{border:0;background:none;color:#69caff;font-weight:800;cursor:pointer}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 </style>
 </head>
 <body>
@@ -298,13 +300,17 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     <p>Только для администраторов проекта.</p>
   </div>
 
+  <!-- Экран входа по токену -->
   <div id="admin-denied" class="auth-box" style="text-align:center">
-    <div class="error-icon">⛔</div>
-    <h2 style="font-size:24px">Доступ запрещён</h2>
-    <p>Эта страница доступна только администраторам.</p>
-    <button class="btn primary" onclick="showPage('login')">Войти</button>
+    <div class="error-icon">🔒</div>
+    <h2 style="font-size:24px">Требуется токен</h2>
+    <p>Вставь специальный токен администратора, чтобы войти.</p>
+    <input class="field" id="admin-token" type="password" placeholder="Токен доступа" style="text-align:center;letter-spacing:2px">
+    <button class="btn primary" onclick="adminTokenLogin()">Войти по токену</button>
+    <div class="notice" id="admin-msg"></div>
   </div>
 
+  <!-- Содержимое админки: видно только после входа -->
   <div id="admin-panel" style="display:none">
     <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:20px">
       <div class="card">
@@ -365,9 +371,8 @@ function toggleMenu(){
   document.getElementById('nav').classList.toggle('open');
 }
 
-// ---------- Пароль админа (поменяй на свой) ----------
-const ADMIN_LOGIN = 'admin';
-const ADMIN_PASS  = 'admin123';
+// ---------- Токен админа (поменяй на свой!) ----------
+const ADMIN_TOKEN = 'ASVISUALS-ADMIN-2026-XK92';
 
 // ---------- Регистрация ----------
 function doRegister(){
@@ -390,26 +395,44 @@ function doRegister(){
   setTimeout(()=>showPage('login'), 900);
 }
 
-// ---------- Вход ----------
+// ---------- Вход обычного пользователя ----------
 function doLogin(){
   const login = document.getElementById('login-name').value.trim();
   const pass  = document.getElementById('login-pass').value;
   const msg   = document.getElementById('login-msg');
 
-  if(login === ADMIN_LOGIN && pass === ADMIN_PASS){
-    sessionStorage.setItem('as_admin','1');
-    updateAdminView();
-    showPage('admin');
-    return;
-  }
-
   const users = JSON.parse(localStorage.getItem('as_users') || '{}');
   if(users[login] && users[login] === pass){
+    sessionStorage.setItem('as_user', login);
     msg.textContent = 'Привет, ' + login + '! Вход выполнен.';
   } else {
     msg.textContent = 'Неверный логин или пароль.';
   }
 }
+
+// ---------- Вход в админку по токену ----------
+function adminTokenLogin(){
+  const input = document.getElementById('admin-token');
+  const msg   = document.getElementById('admin-msg');
+  const value = input.value.trim();
+
+  if(value === ADMIN_TOKEN){
+    sessionStorage.setItem('as_admin','1');
+    updateAdminView();
+    showPage('admin');
+  } else {
+    msg.textContent = 'Неверный токен. Доступ запрещён.';
+    input.value = '';
+    input.classList.remove('shake');
+    void input.offsetWidth; // перезапуск анимации
+    input.classList.add('shake');
+  }
+}
+
+// Enter в поле токена тоже входит
+document.getElementById('admin-token').addEventListener('keydown', e => {
+  if(e.key === 'Enter') adminTokenLogin();
+});
 
 // ---------- Выход из админки ----------
 function adminLogout(){
