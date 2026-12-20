@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,7 +6,7 @@
 <title>ASvisuals — Мир станет светлее</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050914;--panel:#0b1425;--blue:#087bff;--cyan:#36c8ff;--white:#f5f8ff;--muted:#879bb9;--line:#1b3150}
+:root{--bg:#050914;--panel:#0b1425;--blue:#087bff;--cyan:#36c8ff;--white:#f5f8ff;--muted:#879bb9;--line:#1b3150;--accent:#79aaff}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
@@ -26,45 +25,12 @@ button{font:inherit;cursor:pointer}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes lineGrow{to{width:220px}}
 
-.discord-banner{
-  position:relative;
-  z-index:101;
-  width:100%;
-  padding:13px 20px;
-  text-align:center;
-  background:linear-gradient(90deg,#5865f2,#087bff,#5865f2);
-  background-size:200% 100%;
-  color:white;
-  font-size:13px;
-  font-weight:800;
-  animation:discordSlide .8s ease both,discordGradient 6s linear infinite;
-}
-.discord-banner a{
-  display:inline-block;
-  margin-left:12px;
-  padding:7px 15px;
-  border-radius:8px;
-  background:white;
-  color:#5865f2;
-  text-decoration:none;
-  font-weight:900;
-  transition:.25s;
-}
-.discord-banner a:hover{
-  transform:translateY(-2px);
-  box-shadow:0 5px 20px #0003;
-}
-@keyframes discordSlide{
-  from{opacity:0;transform:translateY(-100%)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes discordGradient{
-  to{background-position:200% 0}
-}
-@media(max-width:620px){
-  .discord-banner{font-size:11px;padding:12px 8px}
-  .discord-banner a{margin-left:5px;padding:6px 10px}
-}
+.discord-banner{position:relative;z-index:101;width:100%;padding:13px 20px;text-align:center;background:linear-gradient(90deg,#5865f2,#087bff,#5865f2);background-size:200% 100%;color:white;font-size:13px;font-weight:800;animation:discordSlide .8s ease both,discordGradient 6s linear infinite}
+.discord-banner a{display:inline-block;margin-left:12px;padding:7px 15px;border-radius:8px;background:white;color:#5865f2;text-decoration:none;font-weight:900;transition:.25s}
+.discord-banner a:hover{transform:translateY(-2px);box-shadow:0 5px 20px #0003}
+@keyframes discordSlide{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes discordGradient{to{background-position:200% 0}}
+@media(max-width:620px){.discord-banner{font-size:11px;padding:12px 8px}.discord-banner a{margin-left:5px;padding:6px 10px}}
 
 header{position:sticky;top:0;z-index:100;height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#050914df;backdrop-filter:blur(22px);border-bottom:1px solid #ffffff0b}
 .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:21px}
@@ -147,47 +113,20 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
 @media(max-width:620px){header{height:70px;padding:0 18px}.brand{font-size:17px}.brand img{width:39px;height:39px}nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#080f1d;flex-direction:column}nav.open{display:flex}.mobile-menu{display:block;background:none;border:0;color:white;font-size:25px}header>.primary{display:none}main{padding:0 18px}.hero{padding:55px 0;gap:35px}h1{letter-spacing:-3px}.preview{min-height:290px}.grid,.prices,.config-list{grid-template-columns:1fr}.section{padding:60px 0}.download-panel{align-items:flex-start;flex-direction:column;padding:25px}footer{padding:25px 18px;flex-direction:column;text-align:center}.page h2{font-size:34px}.intro-logo{width:100px;height:100px}.intro-content h1{font-size:clamp(22px,6vw,38px);letter-spacing:-1px}}
 
 .support-hero{max-width:850px;margin:0 auto 38px;text-align:center;padding:40px 24px;border:1px solid #168cff45;border-radius:26px;background:radial-gradient(ellipse at 50% 0,#087bff30,transparent 65%),linear-gradient(145deg,#101f37,#080f1d)}
-.support-symbol,.support-avatar{display:grid;place-items:center;background:linear-gradient(135deg,#087bff,#20baff);color:white}
-.support-symbol{width:76px;height:76px;margin:0 auto 20px;border-radius:23px;font-size:34px}
+.support-symbol{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 20px;border-radius:23px;background:linear-gradient(135deg,#087bff,#20baff);color:white;font-size:34px}
 .support-hero p{max-width:570px;margin:12px auto 24px;color:var(--muted);font-size:14px;line-height:1.8}
 .support-launch{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.support-fab{position:fixed;right:25px;bottom:25px;z-index:1100;width:62px;height:62px;border:0;border-radius:21px;color:white;background:linear-gradient(135deg,#087bff,#20baff);font-size:25px;box-shadow:0 10px 35px #087bff70}
-.support-toast{position:fixed;right:25px;bottom:102px;z-index:1101;width:min(355px,calc(100vw - 32px));padding:18px;border:1px solid #258bff65;border-radius:19px;background:linear-gradient(145deg,#122541,#080f1d);box-shadow:0 18px 60px #0009;animation:supportToastIn .7s ease both}
-@keyframes supportToastIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-.support-toast-top,.support-chat-head{display:flex;align-items:center;gap:11px}
-.support-avatar{width:42px;height:42px;border-radius:14px;font-size:20px}
-.support-toast-title{font-size:13px;font-weight:900}.support-online{font-size:10px;color:#55dca4;margin-top:3px}
-.support-toast-close{margin-left:auto;border:0;background:none;color:#8295b2;font-size:22px}
-.support-toast p{font-size:12px;color:#c6d6eb;line-height:1.65;margin:12px 0}
-.support-toast-actions{display:flex;gap:9px}.support-toast-actions button{border:0;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:900}
-.support-toast-open{background:linear-gradient(110deg,#087bff,#20baff);color:white}.support-toast-dismiss{background:#ffffff0d;color:#a9bad2}
-.support-chat{position:fixed;right:25px;bottom:25px;z-index:1102;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 45px));display:none;flex-direction:column;overflow:hidden;border:1px solid #258bff65;border-radius:22px;background:#081322;box-shadow:0 25px 90px #000b}
-.support-chat.open{display:flex;animation:supportToastIn .25s ease both}
-.support-chat-head{padding:17px;background:linear-gradient(110deg,#102c50,#0b1a30);border-bottom:1px solid #ffffff12}
-.support-chat-head .support-avatar{width:39px;height:39px}.support-chat-head strong{display:block;font-size:13px}.support-chat-head small{display:block;margin-top:3px;color:#55dca4;font-size:10px}
-.support-chat-head button{margin-left:auto;border:0;background:none;color:#a9bad2;font-size:23px}
-.support-messages{flex:1;overflow-y:auto;padding:17px;display:flex;flex-direction:column;gap:11px}
-.support-message{max-width:88%;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.support-message.bot{align-self:flex-start;background:#13243a;color:#d8e6f7;border:1px solid #ffffff0c}
-.support-message.user{align-self:flex-end;background:linear-gradient(120deg,#086ee5,#159edb);color:white}
-.support-message.error{color:#ffc4a8}
-.support-quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 15px 12px}
-.support-quick button{border:1px solid #258bff55;border-radius:20px;padding:7px 10px;background:#087bff12;color:#8bdcff;font-size:10px}
-.support-compose{display:flex;gap:8px;padding:13px;border-top:1px solid #ffffff12;background:#0b192b}
-.support-compose input{min-width:0;flex:1;border:1px solid #243b59;border-radius:11px;padding:12px;background:#050d19;color:white;outline:none;font:inherit;font-size:12px}
-.support-compose button{width:43px;border:0;border-radius:11px;background:linear-gradient(135deg,#087bff,#20baff);color:white;font-size:18px}
-.support-foot{text-align:center;padding:0 10px 10px;color:#617894;font-size:9px;background:#0b192b}
-@media(max-width:620px){.support-fab{right:16px;bottom:16px}.support-toast{right:16px;bottom:90px}.support-chat{right:10px;bottom:10px;width:calc(100vw - 20px);height:min(590px,calc(100dvh - 20px))}.support-launch{grid-template-columns:1fr}}
 
+.error-icon{font-size:44px;margin-bottom:12px}
+.auth-link{text-align:center;margin-top:14px;font-size:12px;color:var(--muted)}
+.auth-link button{border:0;background:none;color:#69caff;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
 
 <div class="discord-banner">
   ✦ Заходи в наш Discord-канал!
-  <a href="https://discord.gg/n6eHUJNq2" target="_blank" rel="noopener noreferrer">
-    ПРИСОЕДИНИТЬСЯ ↗
-  </a>
+  <a href="https://discord.gg/n6eHUJNq2" target="_blank" rel="noopener noreferrer">ПРИСОЕДИНИТЬСЯ ↗</a>
 </div>
 
 <div id="intro">
@@ -210,12 +149,16 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     <button onclick="showPage('configs')">Конфиги</button>
     <button onclick="showPage('pricing')">Цены</button>
     <button onclick="showPage('support')">Поддержка</button>
+    <button onclick="showPage('register')">Регистрация</button>
+    <button onclick="showPage('admin')">Админ-панель</button>
   </nav>
   <button class="btn primary" onclick="showPage('login')">Аккаунт ↗</button>
   <button class="mobile-menu" onclick="toggleMenu()">☰</button>
 </header>
 
 <main>
+
+<!-- ГЛАВНАЯ -->
 <section id="home" class="page active">
   <div class="hero">
     <div>
@@ -252,6 +195,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
   </section>
 </section>
 
+<!-- ФУНКЦИИ -->
 <section id="features" class="page">
   <div class="section-head"><div class="eyebrow">ASVISUALS FEATURES</div><h2>Функции <span class="gradient">клиента.</span></h2><p>Визуальные возможности ASvisuals.</p></div>
   <div class="grid">
@@ -266,6 +210,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
   </div>
 </section>
 
+<!-- ЗАГРУЗКИ -->
 <section id="downloads" class="page">
   <div class="section-head"><div class="eyebrow">DOWNLOAD CENTER</div><h2>Загрузки <span class="gradient">ASvisuals.</span></h2><p>Выбери нужную версию клиента.</p></div>
   <div class="config-list">
@@ -275,16 +220,14 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
       <p>Эта версия больше не поддерживается и недоступна для скачивания.</p>
       <button class="btn secondary" style="margin-top:20px;width:100%;opacity:.6;cursor:not-allowed" disabled>Невозможно скачать — слишком старая версия</button>
     </div>
-
     <div class="config-item">
       <span class="beta">ДОСТУПНА В ЛАУНЧЕРЕ</span>
       <h3 style="margin-top:17px">ASvisuals 1.2.0</h3>
       <p>Чтобы скачать ASvisuals 1.2.0, скачай лаунчер — эта версия уже встроена в него.</p>
-      <div style="margin-top:18px;text-align:center;font-weight:800;color:var(--accent,#79aaff);letter-spacing:.04em">
+      <div style="margin-top:18px;text-align:center;font-weight:800;color:var(--accent);letter-spacing:.04em">
         СКАЧАЙ ЛАУНЧЕР СПРАВА <span aria-hidden="true" style="display:inline-block;font-size:30px;line-height:1;vertical-align:middle;margin-left:8px">→</span>
       </div>
     </div>
-
     <div class="config-item">
       <span class="beta">БЕТА</span>
       <h3 style="margin-top:17px">ASvisuals Launcher</h3>
@@ -292,14 +235,13 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
       <p class="beta-warning">Бета-версия лаунчера. Возможны баги и нестабильная работа.</p>
       <a class="btn primary" style="margin-top:20px;width:100%"
          href="https://www.dropbox.com/scl/fi/d8dsab8trb7ts1clt29u5/ASvisuals-Setup-1.2.0.exe?rlkey=y1g0xxkf1gbxbtvhxvshiv062&st=hqsyw8r4&dl=1"
-         target="_blank" rel="noopener noreferrer" download>
-         Скачать лаунчер →
-      </a>
+         target="_blank" rel="noopener noreferrer" download>Скачать лаунчер →</a>
     </div>
   </div>
   <p class="notice">Перед установкой проверь совместимость версии Minecraft и Fabric.</p>
 </section>
 
+<!-- КОНФИГИ -->
 <section id="configs" class="page">
   <div class="section-head"><div class="eyebrow">CONFIG CENTER</div><h2>Конфиги <span class="gradient">клиента.</span></h2><p>Раздел для будущих конфигураций ASvisuals.</p></div>
   <div class="config-list">
@@ -309,6 +251,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
   </div>
 </section>
 
+<!-- ЦЕНЫ -->
 <section id="pricing" class="page">
   <div class="section-head"><div class="eyebrow">ASVISUALS ACCESS</div><h2>Выбери свой <span class="gradient">доступ.</span></h2><p>Тарифы проекта ASvisuals.</p></div>
   <div class="prices">
@@ -318,14 +261,70 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
   </div>
 </section>
 
+<!-- РЕГИСТРАЦИЯ -->
+<section id="register" class="page">
+  <div class="auth-box">
+    <h2>Регистрация</h2>
+    <p>Создай аккаунт ASvisuals.</p>
+    <input class="field" id="reg-login" type="text" placeholder="Логин">
+    <input class="field" id="reg-pass" type="password" placeholder="Пароль">
+    <input class="field" id="reg-pass2" type="password" placeholder="Повтори пароль">
+    <button class="btn primary" onclick="doRegister()">Зарегистрироваться</button>
+    <div class="notice" id="reg-msg"></div>
+    <div class="auth-link">Уже есть аккаунт? <button onclick="showPage('login')">Войти</button></div>
+  </div>
+</section>
+
+<!-- ВХОД -->
 <section id="login" class="page">
   <div class="auth-box">
     <h2>Твой <span class="gradient">аккаунт.</span></h2>
-    <p>Раздел аккаунта ASvisuals.</p>
-    <p>Авторизация пока не требуется для скачивания клиента.</p>
-    <a class="btn primary" href="https://www.dropbox.com/scl/fi/1uyekygsz4b66j35eiy2y/ASvisuals-1.1.0.jar?rlkey=x5aiphhwu6iug31f0vhh0xvt1&st=04as5sr2&dl=1">Скачать ASvisuals ↓</a>
+    <p>Авторизация ASvisuals.</p>
+    <input class="field" id="login-name" type="text" placeholder="Логин">
+    <input class="field" id="login-pass" type="password" placeholder="Пароль">
+    <button class="btn primary" onclick="doLogin()">Войти</button>
+    <div class="notice" id="login-msg"></div>
+    <div class="auth-link">Нет аккаунта? <button onclick="showPage('register')">Зарегистрироваться</button></div>
+    <p class="notice" style="margin-top:22px">Клиент можно скачать и без аккаунта —
+      <a href="https://www.dropbox.com/scl/fi/1uyekygsz4b66j35eiy2y/ASvisuals-1.1.0.jar?rlkey=x5aiphhwu6iug31f0vhh0xvt1&st=04as5sr2&dl=1" style="color:#69caff">прямая ссылка ↓</a>
+    </p>
   </div>
 </section>
+
+<!-- АДМИН-ПАНЕЛЬ -->
+<section id="admin" class="page">
+  <div class="section-head">
+    <h2>Админ-панель</h2>
+    <p>Только для администраторов проекта.</p>
+  </div>
+
+  <div id="admin-denied" class="auth-box" style="text-align:center">
+    <div class="error-icon">⛔</div>
+    <h2 style="font-size:24px">Доступ запрещён</h2>
+    <p>Эта страница доступна только администраторам.</p>
+    <button class="btn primary" onclick="showPage('login')">Войти</button>
+  </div>
+
+  <div id="admin-panel" style="display:none">
+    <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:20px">
+      <div class="card">
+        <h3 style="margin-top:0">Версии клиента</h3>
+        <ul style="list-style:none;padding:0;color:var(--muted);font-size:13px">
+          <li style="margin:8px 0">1.1.0 — устарела</li>
+          <li style="margin:8px 0;font-weight:700">1.2.0 — активна</li>
+        </ul>
+        <button class="btn secondary" style="width:100%;margin-top:15px" onclick="alert('Макет: добавление версии')">Добавить версию</button>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Зарегистрированные пользователи</h3>
+        <p id="admin-users" style="color:var(--muted);font-size:12px;line-height:1.8"></p>
+      </div>
+    </div>
+    <button class="btn secondary" style="margin-top:20px" onclick="adminLogout()">Выйти из админки</button>
+  </div>
+</section>
+
+<!-- ПОДДЕРЖКА -->
 <section id="support" class="page">
   <div class="section-head">
     <div class="eyebrow"><span class="dot"></span> ASVISUALS SUPPORT</div>
@@ -345,6 +344,7 @@ footer{border-top:1px solid #ffffff10;padding:35px 7%;display:flex;align-items:c
     <div class="config-item"><div class="card-icon">✉</div><h3>Другие вопросы</h3><p>Обсуди любые вопросы о проекте с сообществом ASvisuals.</p></div>
   </div>
 </section>
+
 </main>
 
 <footer>
@@ -365,8 +365,72 @@ function toggleMenu(){
   document.getElementById('nav').classList.toggle('open');
 }
 
-// AI-чат временно отключён. Поддержка доступна через раздел Discord.
+// ---------- Пароль админа (поменяй на свой) ----------
+const ADMIN_LOGIN = 'admin';
+const ADMIN_PASS  = 'admin123';
 
+// ---------- Регистрация ----------
+function doRegister(){
+  const login = document.getElementById('reg-login').value.trim();
+  const pass  = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  const msg   = document.getElementById('reg-msg');
+
+  if(!login || !pass){ msg.textContent = 'Заполни все поля.'; return; }
+  if(pass.length < 4){ msg.textContent = 'Пароль слишком короткий (минимум 4 символа).'; return; }
+  if(pass !== pass2){ msg.textContent = 'Пароли не совпадают.'; return; }
+
+  const users = JSON.parse(localStorage.getItem('as_users') || '{}');
+  if(users[login]){ msg.textContent = 'Такой логин уже занят.'; return; }
+
+  users[login] = pass; // ⚠️ в реальном проекте так пароли хранить нельзя!
+  localStorage.setItem('as_users', JSON.stringify(users));
+
+  msg.textContent = 'Готово, ' + login + '! Теперь можешь войти.';
+  setTimeout(()=>showPage('login'), 900);
+}
+
+// ---------- Вход ----------
+function doLogin(){
+  const login = document.getElementById('login-name').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const msg   = document.getElementById('login-msg');
+
+  if(login === ADMIN_LOGIN && pass === ADMIN_PASS){
+    sessionStorage.setItem('as_admin','1');
+    updateAdminView();
+    showPage('admin');
+    return;
+  }
+
+  const users = JSON.parse(localStorage.getItem('as_users') || '{}');
+  if(users[login] && users[login] === pass){
+    msg.textContent = 'Привет, ' + login + '! Вход выполнен.';
+  } else {
+    msg.textContent = 'Неверный логин или пароль.';
+  }
+}
+
+// ---------- Выход из админки ----------
+function adminLogout(){
+  sessionStorage.removeItem('as_admin');
+  updateAdminView();
+  showPage('home');
+}
+
+// ---------- Показ/скрытие админки ----------
+function updateAdminView(){
+  const isAdmin = sessionStorage.getItem('as_admin') === '1';
+  document.getElementById('admin-denied').style.display = isAdmin ? 'none' : 'block';
+  document.getElementById('admin-panel').style.display  = isAdmin ? 'block' : 'none';
+  if(isAdmin){
+    const users = JSON.parse(localStorage.getItem('as_users') || '{}');
+    const names = Object.keys(users);
+    document.getElementById('admin-users').textContent =
+      names.length ? names.join(', ') : 'Пока никто не зарегистрировался.';
+  }
+}
+updateAdminView();
 </script>
 </body>
 </html>
